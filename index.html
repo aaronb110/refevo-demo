@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Refevo · Casual team walkthrough</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f2f4f8;
+  color: #18233b;
+  line-height: 1.55;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #18233b; color: #fff; }
+.mast { width: min(100% - 2rem, 70rem); margin: auto; display: flex; align-items: center; gap: 1rem; min-height: 4.25rem; flex-wrap: wrap; padding-block: .5rem; }
+.mast p { margin: 0; margin-inline-start: auto; }
+.brand { font-weight: 850; font-size: 1.6rem; letter-spacing: -.065em; }
+.brand span { color: #83e0be; }
+main { width: min(100% - 2rem, 70rem); margin: 2.5rem auto 4rem; }
+main.narrow { max-width: 38rem; }
+h1, h2, h3, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+dd { margin: 0 0 .65rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+dt { font-weight: 650; }
+.muted { color: #49556a; }
+a { color: #224ba2; text-decoration-thickness: .12em; text-underline-offset: .18em; }
+.back { display: inline-block; margin-bottom: 1rem; }
+.panel { background: white; border: 1px solid #cfd6e1; border-radius: .8rem; margin-top: 1.1rem; padding: clamp(1rem, 3vw, 1.65rem); overflow-wrap: anywhere; }
+form, label { display: grid; gap: .6rem; }
+label { font-weight: 650; min-width: 0; }
+input, textarea, select, button { font: inherit; border-radius: .4rem; padding: .65rem .8rem; min-height: 44px; }
+input, textarea, select { color: inherit; background: white; border: 1px solid #78859c; width: 100%; }
+textarea { min-height: 6rem; resize: vertical; }
+button { border: 1px solid #254a99; background: #254a99; color: white; font-weight: 700; cursor: pointer; justify-self: start; }
+button.quiet { background: #f2f4fb; color: #233955; border-color: #78859c; }
+:focus-visible { outline: 3px solid #1674c8; outline-offset: 3px; }
+.inline { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: .85rem; }
+.notice { margin-block: 1rem; padding: .75rem; color: #14392c; background: #dcf3e9; border: 1px solid #72af99; border-radius: .4rem; }
+.queue { list-style: none; margin: 0; padding: 0; }
+.queue li { border-top: 1px solid #dbe0e9; padding: .8rem 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
+.queue a { display: inline-block; padding: .12rem 0; font-weight: 700; }
+.status { display: inline-block; font-size: .88rem; font-weight: 700; background: #e7efff; border-radius: .4rem; padding: .13rem .45rem; }
+.status[data-status="Overdue"], .status[data-status="Link expired"] { background: #ffe9d9; color: #783511; }
+.status[data-status="Reviewed"] { background: #dcf3e9; color: #14392c; }
+.timeline { padding-left: 1.25rem; }
+.timeline li { margin-bottom: .45rem; }
+.skip { position: absolute; top: 0; left: 1rem; background: white; padding: .75rem; transform: translateY(-120%); }
+.skip:focus { transform: none; }
+@media (max-width: 39rem) {
+  main { margin-top: 1.5rem; }
+  .inline { grid-template-columns: 1fr; }
+  .queue li { grid-template-columns: 1fr; }
+}
+.demo-guide { border-bottom: 1px solid #cfd6e1; background: #fff; }
+.demo-guide > div { width: min(100% - 2rem, 70rem); margin: 0 auto; padding: 1rem 0 .6rem; }
+.demo-guide p { margin-bottom: .15rem; }
+.demo-nav { display: flex; flex-wrap: wrap; gap: .15rem .45rem; }
+.demo-nav a { display: inline-flex; align-items: center; padding: .3rem .55rem; min-height: 44px; }
+.demo-nav [aria-current] { font-weight: 750; background: #e7efff; border-radius: .35rem; }
+.demo-lead { max-width: 62ch; }
+.demo-button { display: inline-flex; align-items: center; min-height: 44px; border-radius: .4rem; padding: .65rem .8rem; font-weight: 700; background: #254a99; color: #fff; }
+.sample strong { display: inline-block; margin-right: .4rem; }
+</style></head><body>
+<div id="demo">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index" aria-current="page">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class=""><div class="intro"><div><h1>Reference queue</h1><p class="demo-lead">Start with Taylor Morgan to see how a recruiter requests and reviews a reference.</p>
+    <p class="muted">See who needs a reference and what to do next.</p></div></div>
+    
+    <section class="panel"><h2>Candidates</h2>
+      
+      <p class="muted">3 of 3 candidates</p>
+      <ul class="queue"><li><div><a href="#candidate">Taylor Morgan</a>
+        <div class="muted">Event assistant</div></div><div><span class="status" data-status="Needs referee">Needs referee</span>
+        <div class="muted">Add a referee</div></div><div><strong>Alex Reed</strong>
+        <div class="muted">Owner</div></div></li><li><div><strong>Jamie Avery</strong>
+        <div class="muted">Kitchen assistant</div></div><div><span class="status" data-status="Overdue">Overdue</span>
+        <div class="muted">Check the reminder</div></div><div><strong>Alex Reed</strong>
+        <div class="muted">Due 15 Dec 2026, 11:00</div></div></li><li><div><strong>Robin Lane</strong>
+        <div class="muted">Event waiter</div></div><div><span class="status" data-status="Awaiting reply">Awaiting reply</span>
+        <div class="muted">Wait for the referee</div></div><div><strong>Mia Jones</strong>
+        <div class="muted">Due 17 Dec 2026, 11:00</div></div></li></ul></section></main></div>
+<template id="page-index">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index" aria-current="page">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class=""><div class="intro"><div><h1>Reference queue</h1><p class="demo-lead">Start with Taylor Morgan to see how a recruiter requests and reviews a reference.</p>
+    <p class="muted">See who needs a reference and what to do next.</p></div></div>
+    
+    <section class="panel"><h2>Candidates</h2>
+      
+      <p class="muted">3 of 3 candidates</p>
+      <ul class="queue"><li><div><a href="#candidate">Taylor Morgan</a>
+        <div class="muted">Event assistant</div></div><div><span class="status" data-status="Needs referee">Needs referee</span>
+        <div class="muted">Add a referee</div></div><div><strong>Alex Reed</strong>
+        <div class="muted">Owner</div></div></li><li><div><strong>Jamie Avery</strong>
+        <div class="muted">Kitchen assistant</div></div><div><span class="status" data-status="Overdue">Overdue</span>
+        <div class="muted">Check the reminder</div></div><div><strong>Alex Reed</strong>
+        <div class="muted">Due 15 Dec 2026, 11:00</div></div></li><li><div><strong>Robin Lane</strong>
+        <div class="muted">Event waiter</div></div><div><span class="status" data-status="Awaiting reply">Awaiting reply</span>
+        <div class="muted">Wait for the referee</div></div><div><strong>Mia Jones</strong>
+        <div class="muted">Due 17 Dec 2026, 11:00</div></div></li></ul></section></main></template>
+<template id="page-candidate">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate" aria-current="page">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class=""><a class="back" href="#index">← Reference queue</a><h1>Taylor Morgan</h1><p class="demo-lead">The recruiter can see the role, who owns the candidate and what to do if a referee is missing.</p>
+    <p class="muted">Event assistant · Owner Alex Reed</p>
+    <section class="panel"><h2>Request a reference</h2><p class="muted">If a referee is missing or unsuitable, ask the candidate for an alternative. For an exception, refer it to the Casual team lead for a human decision.</p>
+    <div class="sample"><p><strong>Referee</strong> Casey Ellis</p><p><strong>Email</strong> casey@events.example.test</p></div><a class="demo-button" href="#request">Request sample reference</a></section>
+    </main></template>
+<template id="page-request">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate">Request</a><a href="#request" aria-current="page">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class=""><a class="back" href="#index">← Reference queue</a><h1>Taylor Morgan</h1><p class="demo-lead">Open the link from the simulated outbox to see what the referee receives.</p>
+    <p class="muted">Event assistant · Owner Alex Reed</p><p class="notice" role="status">Reference link created in the simulated outbox.</p>
+    <section class="panel"><h2>Request a reference</h2><p class="muted">If a referee is missing or unsuitable, ask the candidate for an alternative. For an exception, refer it to the Casual team lead for a human decision.</p>
+    </section>
+    <section class="panel"><h2>Casey Ellis</h2><p>casey@events.example.test</p>
+    <h3>Timeline</h3><ul class="timeline">
+      <li>Request recorded in simulated outbox · 16 Dec 2026, 11:00
+        <br><a href="#referee">Open request link</a></li>
+      <li>Due 18 Dec 2026, 11:00 · Link expires 23 Dec 2026, 11:00</li>
+      </ul>
+    
+    </section></main></template>
+<template id="page-referee">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Casual team demo</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee" aria-current="page">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class="narrow"><h1>Employment reference</h1><p class="demo-lead">The short mobile form shows the candidate, the role and when the link expires.</p><p>Harbour Demo Staffing has requested a reference for <strong>Taylor Morgan</strong>, who is applying for <strong>Event assistant</strong>.</p>
+      <p class="muted">Link expires 23 Dec 2026, 11:00 UK time. Use fictional information in this demo.</p>
+      <section class="panel"><div class="sample"><p><strong>Relationship</strong> Previous line manager</p><p><strong>Employment confirmation</strong> Yes</p><p>Taylor worked as a casual event assistant.</p></div><a class="demo-button" href="#received">Submit sample reference</a></section></main></template>
+<template id="page-received">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Casual team demo</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received" aria-current="page">Confirmation</a><a href="#review">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class="narrow"><h1>Reference received</h1><p class="demo-lead">The referee sees a confirmation and the request is removed from the reminder queue.</p><p>Thank you. Your response has been recorded and the recruiter can now review it.</p><a class="demo-button" href="#review">Return to recruiter view</a></main></template>
+<template id="page-review">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review" aria-current="page">Review</a><a href="#reviewed">Outcome</a></nav></div></aside>
+    <main id="main" class=""><a class="back" href="#index">← Reference queue</a><h1>Taylor Morgan</h1><p class="demo-lead">The recruiter reads the response and records their own outcome.</p>
+    <p class="muted">Event assistant · Owner Alex Reed</p>
+    <section class="panel"><h2>Request a reference</h2><p class="muted">If a referee is missing or unsuitable, ask the candidate for an alternative. For an exception, refer it to the Casual team lead for a human decision.</p>
+    </section>
+    <section class="panel"><h2>Casey Ellis</h2><p>casey@events.example.test</p>
+    <h3>Timeline</h3><ul class="timeline">
+      <li>Request recorded in simulated outbox · 16 Dec 2026, 11:00
+        </li>
+      <li>Response received · 16 Dec 2026, 11:00</li>
+      </ul>
+    <h3>Referee response</h3><dl><dt>Relationship to candidate</dt><dd>Previous line manager</dd>
+      <dt>Employment confirmation</dt><dd>Yes</dd><dt>Details</dt><dd>Taylor worked as a casual event assistant.</dd></dl>
+    <h3>Record your review</h3><p class="muted">This records a reference outcome. The hiring decision stays with the recruiter.</p>
+        <p><strong>Example outcome</strong> Reference verified</p><a class="demo-button" href="#reviewed">Record sample review</a></section></main></template>
+<template id="page-reviewed">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="mast"><span class="brand">Refevo<span>.</span></span>
+    <p>Harbour Demo Staffing</p></div></header><aside class="demo-guide"><div><strong>Casual team walkthrough</strong><p>Fictional examples. Try the workflow from queue to review.</p><nav aria-label="Demo steps" class="demo-nav"><a href="#index">Queue</a><a href="#candidate">Request</a><a href="#request">Outbox</a><a href="#referee">Referee form</a><a href="#received">Confirmation</a><a href="#review">Review</a><a href="#reviewed" aria-current="page">Outcome</a></nav></div></aside>
+    <main id="main" class=""><a class="back" href="#index">← Reference queue</a><h1>Taylor Morgan</h1><p class="demo-lead">The timeline records the request, response and human review in one place.</p>
+    <p class="muted">Event assistant · Owner Alex Reed</p><p class="notice" role="status">Review saved.</p>
+    <section class="panel"><h2>Request a reference</h2><p class="muted">If a referee is missing or unsuitable, ask the candidate for an alternative. For an exception, refer it to the Casual team lead for a human decision.</p>
+    </section>
+    <section class="panel"><h2>Casey Ellis</h2><p>casey@events.example.test</p>
+    <h3>Timeline</h3><ul class="timeline">
+      <li>Request recorded in simulated outbox · 16 Dec 2026, 11:00
+        </li>
+      <li>Response received · 16 Dec 2026, 11:00</li>
+      <li>Review recorded · 16 Dec 2026, 11:00</li></ul>
+    <h3>Referee response</h3><dl><dt>Relationship to candidate</dt><dd>Previous line manager</dd>
+      <dt>Employment confirmation</dt><dd>Yes</dd><dt>Details</dt><dd>Taylor worked as a casual event assistant.</dd></dl>
+    <h3>Review outcome</h3><p>Reference verified</p><p>Employment confirmed by previous line manager.</p></section></main></template>
+<script>
+  const app = document.getElementById('demo')
+  function render(focusHeading) {
+    if (location.hash === '#main') return
+    const page = document.getElementById('page-' + location.hash.slice(1))
+      ?? document.getElementById('page-index')
+    app.replaceChildren(page.content.cloneNode(true))
+    if (focusHeading) {
+      const heading = app.querySelector('h1')
+      heading.tabIndex = -1
+      heading.focus()
+      window.scrollTo(0, 0)
+    }
+  }
+  window.addEventListener('hashchange', () => render(true))
+  render(false)
+</script>
+</body></html>
