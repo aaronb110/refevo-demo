@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Refevo · Team reference queue</title>
+  <link rel="stylesheet" href="queue.css">
+  <script src="volume.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="mast"><span class="brand">Refevo<span>.</span></span><p>Casual team walkthrough</p></div></header>
+  <main id="main">
+    <div class="dashboard-title">
+      <div><h1>Reference queue</h1><p class="muted">3,000 fictional candidates across four recruiters. Changes reset on reload.</p></div>
+      <a href="index.html">Walk through the assessment-to-reference flow</a>
+    </div>
+    <section class="panel" aria-labelledby="workload">
+      <h2 id="workload">Team workload</h2>
+      <nav id="workload-links" class="queue-links" aria-label="Workload by status"></nav>
+      <form class="inline queue-filters" id="filters">
+        <label>Search<input id="search" type="search" placeholder="Candidate name, job or owner"></label>
+        <label>Owner<select id="owner"><option value="">All recruiters</option></select></label>
+        <label>Status<select id="status"><option value="">All statuses</option></select></label>
+        <button class="quiet">Apply filters</button>
+      </form>
+      <nav class="queue-links" aria-label="Queue scope">
+        <button type="button" class="quiet" id="mine">My queue · Alex Reed</button>
+        <button type="button" class="quiet" id="team">Team queue</button>
+      </nav>
+      <p class="muted" id="result-count" aria-live="polite"></p>
+      <p id="feedback" class="notice" role="status" hidden></p>
+      <div class="bulk-bar" id="bulk-actions" hidden>
+        <p id="selected-count" aria-live="polite"></p>
+        <label>New owner<select id="assignee"><option value="">Choose a recruiter</option></select></label>
+        <button id="reassign" type="button">Reassign selected</button>
+        <button id="remind" type="button" class="quiet">Queue due reminders</button>
+        <button id="clear-selection" type="button" class="quiet">Clear selection</button>
+      </div>
+      <label class="queue-select-all"><span class="row-check"><input id="select-page" type="checkbox"></span> Select this page</label>
+      <div class="table-frame">
+        <table class="work-table" role="table">
+          <caption class="sr-only">Candidate reference workload</caption>
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col"><span class="sr-only">Select</span></th>
+              <th scope="col">Candidate</th><th scope="col">Status</th><th scope="col">Next action</th><th scope="col">Owner</th></tr>
+          </thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No candidates match these filters.</p>
+      <nav id="pages" class="queue-links" aria-label="Queue pages">
+        <button type="button" class="quiet" id="previous">Previous page</button>
+        <span id="page-count"></span>
+        <button type="button" class="quiet" id="next">Next page</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

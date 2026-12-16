@@ -5,46 +5,56 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Refevo · Team reference queue</title>
+  <title>Refevo · Casual reference workflow</title>
   <link rel="stylesheet" href="queue.css">
-  <script src="volume.js" defer></script>
+  <link rel="stylesheet" href="assessment-demo.css">
+  <script src="assessment-demo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="mast"><span class="brand">Refevo<span>.</span></span><p>Casual team walkthrough</p></div></header>
   <main id="main">
     <div class="dashboard-title">
-      <div><h1>Reference queue</h1><p class="muted">3,000 fictional candidates across four recruiters. Changes reset on reload.</p></div>
-      <a href="walkthrough.html">Walk through one reference</a>
+      <div><h1>References after assessment day</h1>
+      <p class="muted">See where the routine work could run automatically and where a recruiter still needs to step in.</p></div>
+      <a href="queue.html">Explore the 3,000-candidate team queue</a>
     </div>
-    <section class="panel" aria-labelledby="workload">
-      <h2 id="workload">Team workload</h2>
-      <nav id="workload-links" class="queue-links" aria-label="Workload by status"></nav>
-      <form class="inline queue-filters" id="filters">
-        <label>Search<input id="search" type="search" placeholder="Candidate name, job or owner"></label>
-        <label>Owner<select id="owner"><option value="">All recruiters</option></select></label>
-        <label>Status<select id="status"><option value="">All statuses</option></select></label>
-        <button class="quiet">Apply filters</button>
-      </form>
-      <nav class="queue-links" aria-label="Queue scope">
-        <button type="button" class="quiet" id="mine">My queue · Alex Reed</button>
-        <button type="button" class="quiet" id="team">Team queue</button>
-      </nav>
-      <p class="muted" id="result-count" aria-live="polite"></p>
-      <div class="bulk-bar">
-        <p class="muted" id="selected-count">Select cases to try bulk handover or reminders.</p>
-        <label class="select-page"><input id="select-page" type="checkbox"> Select this page</label>
-        <label>New owner<select id="assignee"><option value="">Choose a recruiter</option></select></label>
-        <button id="reassign" type="button">Reassign selected</button>
-        <button id="remind" type="button" class="quiet">Queue due reminders</button>
+    <p class="demo-note">Fictional walkthrough. Assessment events, verification and emails are simulated.</p>
+    <section class="panel demo-case" aria-labelledby="candidate">
+      <div class="demo-case-heading"><div><h2 id="candidate">Taylor Morgan</h2><p class="muted">Event assistant · Owner Alex Reed · Two references required</p></div>
+      <strong class="status" id="case-status" data-status="Awaiting reply">Awaiting assessment result</strong></div>
+      <div class="ref-grid" id="referees" hidden>
+        <article>
+          <h3>Previous employer</h3><p>hr@harbour-events.example.test</p>
+          <span class="status" id="business-status"></span><p class="muted" id="business-detail"></p>
+        </article>
+        <article>
+          <h3>Previous supervisor</h3><p>casey@personal-mail.example.test</p>
+          <span class="status" data-status="Overdue" id="exception-status"></span><p class="muted" id="exception-detail"></p>
+        </article>
       </div>
-      <p id="feedback" class="notice" role="status" hidden></p>
-      <ul id="rows" class="queue team-queue"></ul>
-      <nav id="pages" class="queue-links" aria-label="Queue pages">
-        <button type="button" class="quiet" id="previous">Previous page</button>
-        <span id="page-count"></span>
-        <button type="button" class="quiet" id="next">Next page</button>
-      </nav>
+      <section class="demo-action" aria-labelledby="action-title">
+        <h3 id="action-title">Assessment result</h3>
+        <p id="action-detail">Start with a candidate who has completed the assessment day.</p>
+        <div class="demo-buttons">
+          <button id="advance" type="button">Simulate assessment pass</button>
+          <button id="reset" type="button" class="quiet" hidden>Restart demo</button>
+        </div>
+      </section>
+      <p id="progress" class="notice" role="status" hidden></p>
+      <details class="demo-history" id="history" hidden>
+        <summary>Case timeline</summary>
+        <ol class="timeline" id="events"></ol>
+      </details>
+      <noscript><p>The walkthrough needs JavaScript. You can still <a href="walkthrough.html">see the individual reference screens</a>.</p></noscript>
+    </section>
+    <section class="demo-measures" aria-labelledby="measures">
+      <h2 id="measures">What we’d measure in a pilot</h2>
+      <ul>
+        <li>Recruiter time spent per candidate</li>
+        <li>Time from assessment pass to two reviewed references</li>
+        <li>How many requests bounce or need manual verification</li>
+      </ul>
     </section>
   </main>
 </body>

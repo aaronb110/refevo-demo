@@ -1,8 +1,8 @@
 const owners = ['Alex Reed', 'Mia Jones', 'Lee Quinn', 'Avery Shah']
 const roles = ['Event assistant', 'Kitchen assistant', 'Barista', 'Event waiter', 'Reception host']
-const statuses = ['Needs review', 'Link expired', 'Overdue', 'Follow-up needed', 'Needs referee', 'Awaiting reply', 'Reviewed']
+const statuses = ['Needs review', 'Verification needed', 'Link expired', 'Overdue', 'Follow-up needed', 'Needs referee', 'Awaiting reply', 'Reviewed']
 const nextAction = {
-  'Needs review': 'Review the response', 'Link expired': 'Arrange a replacement', Overdue: 'Chase the referee',
+  'Needs review': 'Review the response', 'Verification needed': 'Verify the referee', 'Link expired': 'Arrange a replacement', Overdue: 'Chase the referee',
   'Follow-up needed': 'Follow up with the referee', 'Needs referee': 'Add referee details',
   'Awaiting reply': 'Wait for a response', Reviewed: 'Review complete',
 }
@@ -41,9 +41,10 @@ function updateSelection() {
   all.disabled = onPage.length === 0
   all.checked = onPage.length > 0 && selected.size === onPage.length
   all.indeterminate = selected.size > 0 && !all.checked
-  get('selected-count').textContent = selected.size
-    ? selected.size + ' candidates selected on this page.'
-    : 'Select cases to try bulk handover or reminders.'
+  get('bulk-actions').hidden = selected.size === 0
+  get('selected-count').textContent = selected.size + ' selected on this page'
+  get('reassign').disabled = !get('assignee').value
+  get('remind').disabled = !onPage.some(row => selected.has(row.id) && row.status === 'Overdue' && !row.reminded)
 }
 
 function render() {
@@ -56,7 +57,7 @@ function render() {
   const offset = (page - 1) * size
   onPage = matching.slice(offset, offset + size)
   const counts = Map.groupBy(base, row => row.status)
-  get('workload-links').replaceChildren(...['', 'Needs review', 'Overdue', 'Link expired', 'Needs referee'].map(label => {
+  get('workload-links').replaceChildren(...['', 'Needs review', 'Verification needed', 'Overdue', 'Link expired'].map(label => {
     const button = document.createElement('button')
     button.className = 'quiet'
     button.type = 'button'
@@ -73,14 +74,17 @@ function render() {
   }))
   const from = matching.length ? offset + 1 : 0
   get('result-count').textContent = `${from}–${offset + onPage.length} of ${matching.length.toLocaleString('en-GB')} candidates`
-  get('rows').innerHTML = onPage.map(row => `<li>
-    <div class="queue-select"><input type="checkbox" aria-label="Select ${row.name}" value="${row.id}"${selected.has(row.id) ? ' checked' : ''}></div>
-    <div><strong>${row.name}</strong><div class="muted">${row.role}</div></div>
-    <div><span class="status" data-status="${row.status}">${row.status}</span><div class="muted">${row.reminded ? 'Reminder queued' : nextAction[row.status]}</div></div>
-    <div><strong>${row.owner}</strong><div class="muted">Owner</div></div>
-  </li>`).join('')
+  get('rows').innerHTML = onPage.map(row => `<tr role="row">
+    <td role="cell" class="check-cell"><label class="row-check"><input type="checkbox" aria-label="Select ${row.name}" value="${row.id}"${selected.has(row.id) ? ' checked' : ''}></label></td>
+    <th scope="row" role="rowheader"><span>${row.name}</span><div class="muted">${row.role}</div></th>
+    <td role="cell" class="status-cell"><span class="status" data-status="${row.status}">${row.status}</span></td>
+    <td role="cell" class="next-action">${row.reminded ? 'Reminder queued' : nextAction[row.status]}</td>
+    <td role="cell" class="row-owner"><span class="mobile-owner">Owner </span>${row.owner}</td>
+  </tr>`).join('')
+  get('empty').hidden = onPage.length > 0
   get('previous').disabled = page === 1
   get('next').disabled = page === max
+  get('pages').hidden = max === 1
   get('page-count').textContent = `Page ${page} of ${max}`
   updateSelection()
 }
@@ -107,6 +111,12 @@ get('mine').addEventListener('click', () => filterOwner(owners[0]))
 get('team').addEventListener('click', () => filterOwner(''))
 get('next').addEventListener('click', () => changePage(page + 1))
 get('previous').addEventListener('click', () => changePage(page - 1))
+get('assignee').addEventListener('change', updateSelection)
+get('clear-selection').addEventListener('click', () => {
+  selected.clear()
+  render()
+  get('select-page').focus()
+})
 get('rows').addEventListener('change', event => {
   if (!event.target.matches('input[type="checkbox"]')) return
   const id = Number(event.target.value)
@@ -126,6 +136,7 @@ get('reassign').addEventListener('click', () => {
   for (const row of changed) row.owner = assignee
   selected.clear()
   render()
+  get('select-page').focus()
   flash(changed.length + ' candidates reassigned to ' + assignee + ' in this demo.')
 })
 get('remind').addEventListener('click', () => {
@@ -134,6 +145,7 @@ get('remind').addEventListener('click', () => {
   for (const row of due) row.reminded = true
   selected.clear()
   render()
+  get('select-page').focus()
   flash(due.length + ' simulated reminders queued. Already-queued and ineligible cases were skipped.')
 })
 render()
