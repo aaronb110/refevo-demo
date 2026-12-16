@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Refevo · Casual reference workflow</title>
   <link rel="stylesheet" href="queue.css">
-  <link rel="stylesheet" href="assessment-demo.css">
-  <script src="assessment-demo.js" defer></script>
+  <link rel="stylesheet" href="assessment-demo.css?v=review-2">
+  <script src="assessment-demo.js?v=review-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,12 +25,24 @@
       <strong class="status" id="case-status" data-status="Awaiting reply">Awaiting assessment result</strong></div>
       <div class="ref-grid" id="referees" hidden>
         <article>
-          <h3>Previous employer</h3><p>hr@harbour-events.example.test</p>
+          <h3>Previous employer</h3><p id="business-email">hr@harbour-events.example.test</p>
           <span class="status" id="business-status"></span><p class="muted" id="business-detail"></p>
+          <details id="business-response" class="ref-response" hidden>
+            <summary>Open returned reference<span class="sr-only" id="business-summary-label"></span></summary>
+            <dl id="business-answers"></dl>
+            <button type="button" id="business-accept">Accept reference</button>
+            <p class="accepted-text" id="business-accepted" hidden>Accepted by Alex Reed</p>
+          </details>
         </article>
         <article>
-          <h3>Previous supervisor</h3><p>casey@personal-mail.example.test</p>
+          <h3 id="exception-title">Previous supervisor</h3><p id="exception-email">casey@personal-mail.example.test</p>
           <span class="status" data-status="Overdue" id="exception-status"></span><p class="muted" id="exception-detail"></p>
+          <details id="exception-response" class="ref-response" hidden>
+            <summary>Open returned reference<span class="sr-only" id="exception-summary-label"></span></summary>
+            <dl id="exception-answers"></dl>
+            <button type="button" id="exception-accept">Accept reference</button>
+            <p class="accepted-text" id="exception-accepted" hidden>Accepted by Alex Reed</p>
+          </details>
         </article>
       </div>
       <section class="demo-action" aria-labelledby="action-title">
@@ -41,6 +53,15 @@
           <button id="reset" type="button" class="quiet" hidden>Restart demo</button>
         </div>
       </section>
+      <details class="demo-history" id="replacement-controls" hidden>
+        <summary>Try an automatic replacement</summary>
+        <p class="muted">Simulate an issue with the second request. The candidate is asked for a replacement and the first reference stays in this case.</p>
+        <div class="demo-buttons">
+          <button type="button" class="quiet" data-replacement="noReply">Chase limit reached</button>
+          <button type="button" class="quiet" data-replacement="holiday">Holiday auto-reply</button>
+          <button type="button" class="quiet" data-replacement="bounce">Permanent email bounce</button>
+        </div>
+      </details>
       <p id="progress" class="notice" role="status" hidden></p>
       <details class="demo-history" id="history" hidden>
         <summary>Case timeline</summary>

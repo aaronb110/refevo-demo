@@ -12,3 +12,9 @@
 @media (max-width: 40rem) {
   .ref-grid:not([hidden]) { grid-template-columns: 1fr; }
 }
+.ref-response { margin-top: .7rem; border-top: 1px solid #dbe0e9; padding-top: .45rem; }
+.ref-response summary { min-height: 44px; }
+.ref-response dl { margin: .35rem 0 .85rem; }
+.ref-response dt { font-weight: 700; }
+.ref-response dd { margin: .2rem 0 .65rem; }
+.accepted-text { color: #14392c; font-weight: 700; }
