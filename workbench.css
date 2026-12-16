@@ -1,0 +1,56 @@
+:root {
+  --ink: #142f36;
+  --muted: #50676d;
+  --surface: #fff;
+  --canvas: #f1f6f5;
+  --edge: #cfdcda;
+  --accent: #075b4d;
+  --strong: #102f35;
+  color: var(--ink);
+  background: var(--canvas);
+}
+.skip { z-index: 2; }
+.workspace { min-height: 100vh; display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
+.workspace-nav { display: flex; flex-direction: column; gap: 2rem; background: var(--strong); padding: 1.5rem 1rem; color: #dce9e7; }
+.workspace-brand { display: flex; align-items: center; gap: .6rem; padding: .15rem .4rem; color: #fff; text-decoration: none; font-size: 1.65rem; font-weight: 850; letter-spacing: -.055em; }
+.brand-mark { width: 2.2rem; height: 2.2rem; display: grid; place-items: center; color: #a1f0d6; background: #24515a; border-radius: .6rem; }
+.brand-mark svg { width: 1.3rem; height: 1.3rem; }
+.brand-point { color: #a1f0d6; }
+.workspace-nav nav { display: grid; gap: .4rem; }
+.workspace-nav nav a { display: flex; align-items: center; gap: .65rem; min-height: 44px; color: #edf7f5; padding: .55rem .7rem; text-decoration: none; border-radius: .45rem; font-weight: 650; }
+.workspace-nav nav a:hover, .workspace-nav [aria-current="page"] { background: #214952; }
+.workspace-nav [aria-current="page"] { box-shadow: inset 3px 0 #91e4c7; }
+.nav-icon { font-size: 1.05rem; color: #a1f0d6; }
+.workspace-footer { margin-top: auto; font-size: .86rem; padding: 0 .4rem; }
+.workspace-footer span { display: inline-block; width: .42rem; height: .42rem; border-radius: 50%; background: #91e4c7; margin-right: .35rem; }
+.workspace-main { margin: 0 auto; width: min(100%, 100rem); min-width: 0; padding: 0 clamp(1rem, 3vw, 2.75rem) 2rem; }
+.work-top { background: transparent; display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--edge); color: var(--muted); font-size: .9rem; }
+.work-top strong { color: var(--ink); }
+.work-demo-label { background: #e1eeeb; color: #254e4b; padding: .22rem .58rem; border-radius: .3rem; font-weight: 650; }
+.work-heading { margin: clamp(1rem, 3vw, 2rem) 0 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: start; }
+.work-heading h1 { font-size: clamp(1.85rem, 3.5vw, 2.9rem); letter-spacing: -.05em; }
+.work-heading p, .workspace .muted { color: var(--muted); }
+.outline-link { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .75rem; background: #fff; border: 1px solid var(--edge); border-radius: .45rem; font-weight: 700; text-decoration: none; }
+.outline-link:hover { border-color: var(--accent); }
+.workspace a:not(.workspace-brand, .workspace-nav a) { color: var(--accent); }
+.workspace button:not(.quiet) { background: var(--accent); border-color: var(--accent); }
+.workspace button.quiet { background: white; border-color: #96aaa8; color: var(--ink); }
+.workspace button.quiet:hover { background: #e5f0ed; }
+.workspace :focus-visible { outline: 3px solid #007c69; outline-offset: 3px; }
+.workspace-nav :focus-visible { outline-color: #a1f0d6; }
+.workspace .panel { border-color: var(--edge); background: var(--surface); border-radius: .75rem; box-shadow: 0 2px 4px #102f350b; }
+.workspace .queue-links button[aria-pressed="true"] { background: #d9efea; border-color: var(--accent); }
+.workspace .work-table thead { background: #edf4f2; }
+.workspace .work-table tr:has(:checked) > * { background: #e2f2ee; }
+.workspace .work-table th, .workspace .work-table td { border-color: #dbe8e5; }
+.workspace input[type="checkbox"], .workspace input[type="radio"] { accent-color: var(--accent); }
+.workspace .status { line-height: 1.4; padding: .22rem .5rem; background: #e5eef8; color: #244868; }
+.workspace .status[data-status="Overdue"], .workspace .status[data-status="Verification needed"], .workspace .status[data-status="Link expired"] { background: #fff0db; color: #783b13; }
+.workspace .status[data-status="Reviewed"] { background: #d9efe5; color: #134a37; }
+@media (max-width: 51rem) {
+  .workspace { display: block; }
+  .workspace-nav { gap: .5rem; padding: .6rem 1rem; }
+  .workspace-nav nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .workspace-nav nav a { padding-inline: .55rem; }
+  .workspace-footer { display: none; }
+}

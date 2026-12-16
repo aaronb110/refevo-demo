@@ -7,15 +7,25 @@
   <meta name="referrer" content="no-referrer">
   <title>Refevo · Team reference queue</title>
   <link rel="stylesheet" href="queue.css">
+  <link rel="stylesheet" href="workbench.css?v=sms-1">
   <script src="volume.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="mast"><span class="brand">Refevo<span>.</span></span><p>Casual team walkthrough</p></div></header>
-  <main id="main">
-    <div class="dashboard-title">
-      <div><h1>Reference queue</h1><p class="muted">3,000 fictional candidates across four recruiters. Changes reset on reload.</p></div>
-      <a href="index.html">Walk through the assessment-to-reference flow</a>
+  <div class="workspace">
+<aside class="workspace-nav">
+    <a class="workspace-brand" href="index.html" aria-label="Refevo home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7 7-4 7 4v10l-7 4-7-4V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.7 12.1 2.2 2.2 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Refevo<span class="brand-point">.</span></span></a>
+    <nav aria-label="Workspace"><a href="index.html"><span aria-hidden="true" class="nav-icon">◇</span> Candidate case</a><a href="queue.html" aria-current="page"><span aria-hidden="true" class="nav-icon">▤</span> Team queue</a></nav>
+    <p class="workspace-footer"><span aria-hidden="true"></span> Casual staffing demo</p>
+  </aside>
+  <main id="main" class="workspace-main">
+    <header class="work-top">
+      <span>Recruitment <span aria-hidden="true">/</span> <strong>Team queue</strong></span>
+      <span class="work-demo-label">Fictional data · No messages sent</span>
+    </header>
+    <div class="work-heading">
+      <div><h1>Reference queue</h1><p>3,000 fictional candidates across four recruiters.</p></div>
+      <a class="outline-link" href="index.html">Open candidate workflow</a>
     </div>
     <section class="panel" aria-labelledby="workload">
       <h2 id="workload">Team workload</h2>
@@ -58,5 +68,6 @@
       </nav>
     </section>
   </main>
+  </div>
 </body>
 </html>

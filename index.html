@@ -7,22 +7,34 @@
   <meta name="referrer" content="no-referrer">
   <title>Refevo · Casual reference workflow</title>
   <link rel="stylesheet" href="queue.css">
-  <link rel="stylesheet" href="assessment-demo.css?v=review-2">
-  <script src="assessment-demo.js?v=review-2" defer></script>
+  <link rel="stylesheet" href="workbench.css?v=sms-1">
+  <link rel="stylesheet" href="assessment-demo.css?v=sms-1">
+  <script src="assessment-demo.js?v=sms-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="mast"><span class="brand">Refevo<span>.</span></span><p>Casual team walkthrough</p></div></header>
-  <main id="main">
-    <div class="dashboard-title">
-      <div><h1>References after assessment day</h1>
-      <p class="muted">See where the routine work could run automatically and where a recruiter still needs to step in.</p></div>
-      <a href="queue.html">Explore the 3,000-candidate team queue</a>
+  <div class="workspace">
+<aside class="workspace-nav">
+    <a class="workspace-brand" href="index.html" aria-label="Refevo home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7 7-4 7 4v10l-7 4-7-4V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.7 12.1 2.2 2.2 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Refevo<span class="brand-point">.</span></span></a>
+    <nav aria-label="Workspace"><a href="index.html" aria-current="page"><span aria-hidden="true" class="nav-icon">◇</span> Candidate case</a><a href="queue.html"><span aria-hidden="true" class="nav-icon">▤</span> Team queue</a></nav>
+    <p class="workspace-footer"><span aria-hidden="true"></span> Casual staffing demo</p>
+  </aside>
+  <main id="main" class="workspace-main">
+    <header class="work-top">
+      <span>Recruitment <span aria-hidden="true">/</span> <strong>References</strong></span>
+      <span class="work-demo-label">Fictional data · No messages sent</span>
+    </header>
+    <div class="work-heading">
+      <div><h1>Candidate references</h1><p>From assessment pass to two accepted references.</p></div>
+      <a class="outline-link" href="queue.html">Explore the team queue</a>
     </div>
-    <p class="demo-note">Fictional walkthrough. Assessment events, verification and emails are simulated.</p>
+    <div class="work-grid">
     <section class="panel demo-case" aria-labelledby="candidate">
-      <div class="demo-case-heading"><div><h2 id="candidate">Taylor Morgan</h2><p class="muted">Event assistant · Owner Alex Reed · Two references required</p></div>
-      <strong class="status" id="case-status" data-status="Awaiting reply">Awaiting assessment result</strong></div>
+      <div class="demo-case-heading">
+        <div class="candidate-identity"><span class="candidate-avatar" aria-hidden="true">TM</span><div><h2 id="candidate">Taylor Morgan</h2><p class="muted">Event assistant · Alex Reed</p></div></div>
+        <strong class="status" id="case-status" data-status="Awaiting reply">Awaiting assessment result</strong>
+      </div>
+      <div class="case-progress" aria-label="Reference progress"><span><strong id="number-received">0</strong> / 2 received</span><span><strong id="number-accepted">0</strong> / 2 accepted</span></div>
       <div class="ref-grid" id="referees" hidden>
         <article>
           <h3>Previous employer</h3><p id="business-email">hr@harbour-events.example.test</p>
@@ -48,14 +60,34 @@
       <section class="demo-action" aria-labelledby="action-title">
         <h3 id="action-title">Assessment result</h3>
         <p id="action-detail">Start with a candidate who has completed the assessment day.</p>
+        <fieldset class="channel-options" id="invite-settings">
+          <legend>Send the candidate link by</legend>
+          <label><input type="radio" name="invite-channel" value="sms" checked> SMS</label>
+          <label><input type="radio" name="invite-channel" value="email"> Email</label>
+        </fieldset>
         <div class="demo-buttons">
           <button id="advance" type="button">Simulate assessment pass</button>
           <button id="reset" type="button" class="quiet" hidden>Restart demo</button>
         </div>
       </section>
+      <details id="invitation-preview" class="invitation-preview" hidden>
+        <summary id="invitation-label">Preview candidate message</summary>
+        <div class="message-preview">
+          <p id="invitation-text"></p>
+          <button class="quiet" id="open-candidate-preview" type="button" aria-expanded="false" aria-controls="candidate-preview">Open candidate link</button>
+        </div>
+        <div id="candidate-preview" class="candidate-preview" hidden>
+          <h3 id="candidate-preview-title">Add two referee contacts</h3>
+          <p>Example of what Taylor sees after opening the link.</p>
+          <dl id="candidate-contact-details"></dl>
+          <button id="submit-candidate-preview" type="button">Submit these sample contacts</button>
+        </div>
+      </details>
       <details class="demo-history" id="replacement-controls" hidden>
         <summary>Try an automatic replacement</summary>
-        <p class="muted">Simulate an issue with the second request. The candidate is asked for a replacement and the first reference stays in this case.</p>
+        <p class="muted">Try a chase after 48 hours or simulate an exception on the second request.</p>
+        <div class="demo-buttons"><button id="simulate-chase" type="button" class="quiet">Simulate 48-hour chase</button></div>
+        <p class="muted">When a replacement is needed, Refevo uses the candidate’s selected contact channel. The other reference stays in the case.</p>
         <div class="demo-buttons">
           <button type="button" class="quiet" data-replacement="noReply">Chase limit reached</button>
           <button type="button" class="quiet" data-replacement="holiday">Holiday auto-reply</button>
@@ -63,20 +95,20 @@
         </div>
       </details>
       <p id="progress" class="notice" role="status" hidden></p>
-      <details class="demo-history" id="history" hidden>
-        <summary>Case timeline</summary>
-        <ol class="timeline" id="events"></ol>
-      </details>
       <noscript><p>The walkthrough needs JavaScript. You can still <a href="walkthrough.html">see the individual reference screens</a>.</p></noscript>
     </section>
-    <section class="demo-measures" aria-labelledby="measures">
-      <h2 id="measures">What we’d measure in a pilot</h2>
-      <ul>
-        <li>Recruiter time spent per candidate</li>
-        <li>Time from assessment pass to two reviewed references</li>
-        <li>How many requests bounce or need manual verification</li>
-      </ul>
-    </section>
+    <aside class="case-rail" aria-label="Case activity and settings">
+      <section class="panel activity-panel"><h2>Case activity</h2><p class="muted" id="no-activity">Activity appears here as the case progresses.</p>
+        <ol class="timeline" id="events" hidden></ol>
+      </section>
+      <section class="panel case-rules"><h2>Chase settings</h2>
+        <dl><dt>Routine reminder</dt><dd>Every 48 hours <span class="muted">· proposed</span></dd>
+        <dt>Unanswered attempt limit</dt><dd>To confirm</dd>
+        <dt>Candidate contact</dt><dd id="chosen-channel">SMS</dd></dl>
+      </section>
+    </aside>
+    </div>
   </main>
+  </div>
 </body>
 </html>
